@@ -1,8 +1,16 @@
+-- =============================================
+-- Employee Attrition Analysis
+-- Data: Kaggle - IBM HR Analytics Employee Attrition (1,470 rows)
+-- Tool: MySQL 8.0 (MySQL Workbench)
+-- =============================================
+
 CREATE DATABASE hr_attrition_project;
 USE hr_attrition_project;
 
+-- Allow MySQL to load the local CSV file
 SET GLOBAL local_infile = 1;
 
+-- Data import
 CREATE TABLE employees (
     Age INT,
     Attrition VARCHAR(5),
@@ -48,13 +56,8 @@ FIELDS TERMINATED BY ','
 LINES TERMINATED BY '\r\n'
 IGNORE 1 LINES;
 
+-- Check the import: should return 1,470 rows
 SELECT COUNT(*) FROM employees;
-
-1
-
-SELECT Age, Attrition, Department,JobRole, MonthlyIncome, Overtime 
-FROM employees
-LIMIT 10;
 
 -- =============================================
 -- Q1. What is the overall attrition rate?
@@ -99,7 +102,7 @@ GROUP BY department;
 -- Q4. Do employees who left earn less than those who stayed?
 -- Result: Yes. Employees who left earned an average of $4,787 a month, 
 -- compared with $6,833 earned by employees who stayed, about 30% less. 
--- Both group have a similar income range of 1000 to 20000, 
+-- Both groups have a similar income range of about 1,000 to 20,000, 
 -- so high earners also leave, but relatively fewer than lower earners.
 -- =============================================
 SELECT
@@ -157,10 +160,11 @@ ORDER BY JobSatisfaction;
 
 -- =============================================
 -- Q7. Does marital status affect attrition?
--- Result: Yes. Marital status affects attrition. 
+-- Result: Yes. Attrition rate differs by marital status.
 -- Single employees have the highest attrition rate (25.53%, about 1 in 4), 
 -- about 1.6 times the overall rate of 16.12%, followed by married (12.48%) and divorced (10.09%).
--- Note: Single employees may also be younger and newer, so this may partly reflect age and tenure.
+-- Check: are single employees younger or newer?
+-- Note: Single employees are only slightly younger (age 35 vs about 38) and newer (6.4 vs about 7.3 years), so age and tenure explain only part of the gap.
 -- =============================================
 
 SELECT
